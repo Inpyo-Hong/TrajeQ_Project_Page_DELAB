@@ -186,9 +186,61 @@ window.HELP_IMPROVE_VIDEOJS = false;
     }
   }
 
+  function initLanguageToggles() {
+    var toggles = Array.prototype.slice.call(document.querySelectorAll('.lang-toggle'));
+    var panels = Array.prototype.slice.call(document.querySelectorAll('[data-lang-panel]'));
+    if (!toggles.length || !panels.length) return;
+
+    var storageKey = 'trajeq-lang';
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.lang-toggle [data-lang]'));
+
+    function hasPanel(lang) {
+      return panels.some(function (panel) {
+        return panel.getAttribute('data-lang-panel') === lang;
+      });
+    }
+
+    // One switch drives every translated block, so the TL;DR and Abstract change together.
+    function setLanguage(lang) {
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.getAttribute('data-lang') === lang));
+      });
+      panels.forEach(function (panel) {
+        panel.hidden = panel.getAttribute('data-lang-panel') !== lang;
+      });
+    }
+
+    var saved = null;
+    try {
+      saved = window.localStorage.getItem(storageKey);
+    } catch (error) {
+      saved = null;
+    }
+
+    setLanguage(saved && hasPanel(saved) ? saved : 'en');
+
+    toggles.forEach(function (toggle) {
+      toggle.hidden = false;
+
+      toggle.addEventListener('click', function (event) {
+        var button = event.target.closest('[data-lang]');
+        if (!button) return;
+
+        var lang = button.getAttribute('data-lang');
+        setLanguage(lang);
+        try {
+          window.localStorage.setItem(storageKey, lang);
+        } catch (error) {
+          // The choice still applies for this visit when storage is unavailable.
+        }
+      });
+    });
+  }
+
   function init() {
     initNavbar();
     initViewportVideos();
+    initLanguageToggles();
   }
 
   if (document.readyState === 'loading') {

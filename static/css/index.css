@@ -8,7 +8,7 @@ html {
 }
 
 body {
-  font-family: 'Noto Sans', sans-serif;
+  font-family: 'Noto Sans', 'Noto Sans KR', sans-serif;
 }
 
 body a:not(.button) {
@@ -194,6 +194,79 @@ button:focus-visible,
 
 .publication-affiliation a {
   white-space: nowrap;
+}
+
+.lang-toggle {
+  display: flex;
+  width: fit-content;
+  margin: 0 auto 1.5rem;
+  padding: 3px;
+  border: 1px solid #dbdbdb;
+  border-radius: 999px;
+  background: #f5f5f5;
+}
+
+.lang-toggle[hidden],
+.lang-panel[hidden] {
+  display: none;
+}
+
+.lang-toggle-button {
+  padding: 0.3rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--project-muted);
+  font: 600 0.85rem/1.3 'Google Sans', 'Noto Sans KR', sans-serif;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-toggle-button:hover {
+  color: var(--project-ink);
+}
+
+.lang-toggle-button[aria-pressed="true"] {
+  background: #363636;
+  color: #fff;
+}
+
+.content.lang-panel {
+  margin-bottom: 0;
+}
+
+.lang-panel[lang="ko"] {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.abstract-body {
+  line-height: 1.65;
+  text-align: left;
+}
+
+.abstract-body[lang="ko"] {
+  line-height: 1.75;
+}
+
+.content .abstract-list {
+  margin: 0 0 0 1.4em;
+}
+
+.abstract-list > li + li {
+  margin-top: 0.85em;
+}
+
+.abstract-list > li::marker {
+  font-weight: 700;
+}
+
+.content .abstract-list ul {
+  margin: 0.45em 0 0 1.2em;
+}
+
+.abstract-list ul li + li {
+  margin-top: 0.35em;
 }
 
 .method-intro {

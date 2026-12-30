@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://inpyo-hong.github.io/TrajeQ_Project_Page/">
   <title>TrajeQ: Trajectory-Preserving Flow Matching Quantization for Low-Bit Video Generation</title>
 
-  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Noto+Sans+KR:400,700|Castoro"
         rel="stylesheet">
 
   <link rel="stylesheet" href="./static/css/bulma.min.css">
@@ -166,13 +166,24 @@
 
 <section class="section" id="overview">
   <div class="container is-max-desktop">
+    <!-- Language switch for the TL;DR and Abstract. index.js reveals it, so the English text stays readable without JavaScript. -->
+    <div class="lang-toggle" role="group" aria-label="TL;DR and abstract language" hidden>
+      <button type="button" class="lang-toggle-button" data-lang="en" aria-pressed="true">EN</button>
+      <button type="button" class="lang-toggle-button" data-lang="ko" aria-pressed="false">KR</button>
+    </div>
+
     <!-- TL;DR. -->
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">TL;DR</h2>
-        <div class="content has-text-justified">
+        <div class="content has-text-justified lang-panel" data-lang-panel="en" lang="en">
           <p style="color: #555; font-size: 1.05rem;">
             <em><strong>TrajeQ</strong></em> preserves trajectory stability in flow-matching video generation under low-bit quantization through direction-aware precision allocation and selective layer preservation.
+          </p>
+        </div>
+        <div class="content has-text-justified lang-panel" data-lang-panel="ko" lang="ko" hidden>
+          <p style="color: #555; font-size: 1.05rem;">
+            <em><strong>TrajeQ</strong></em>는 방향을 고려한 정밀도 할당과 선택적 레이어 보존을 통해, 저비트 양자화에서도 flow matching 기반 비디오 생성의 궤적 안정성을 유지합니다.
           </p>
         </div>
       </div>
@@ -183,10 +194,53 @@
     <div class="columns is-centered has-text-centered">
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-            While flow matching (FM) has emerged as a prominent paradigm for high-quality video generation, its significant computational overhead presents a major obstacle to practical implementation. Although post-training quantization (PTQ) is an established approach for efficient generation, existing PTQ methods primarily minimize reconstruction error in a magnitude-centric manner. This objective is misaligned with deterministic FM trajectories, where low-bit quantization introduces velocity-field orientation errors that can compound across integration steps and cause deviations from the full-precision trajectory. To address this issue, we introduce <em><strong>TrajeQ</strong></em> to preserve the geometric integrity of the velocity field and reduce trajectory drift under low-bit quantization. Our approach introduces <em>Curvature-Adaptive Quantization (CAQ)</em> to detect angular shifts across timesteps and mitigate geometric distortion via adaptive precision. We also integrate <em>Directional Bottleneck Preservation (DBP)</em>, a sensitivity-guided precision assignment scheme that retains only the most vulnerable layers in full precision. Experiments demonstrate that <em><strong>TrajeQ</strong></em> achieves state-of-the-art VBench performance and maintains stable video generation under extreme W4A4 and W3A6 quantization regimes where existing methods degrade severely. We provide the code in the supplementary material and additional video results on the <a href="https://inpyo-hong.github.io/TrajeQ_Project_Page_DELAB/" target="_blank" rel="noopener noreferrer">Project Page</a>.
-          </p>
+        <div class="content lang-panel abstract-body" data-lang-panel="en" lang="en">
+          <ol class="abstract-list">
+            <li>
+              <strong>Motivation:</strong>
+              Flow matching (FM) delivers high-quality video generation at a steep computational cost, yet no quantization method has been tailored to FM to reduce this overhead.
+            </li>
+            <li>
+              <strong>Problem:</strong>
+              Conventional post-training quantization (PTQ) minimizes magnitude-level reconstruction error, an objective misaligned with deterministic FM integration. Under low-bit quantization, directional distortions in the velocity field accumulate across steps, causing trajectory drift from the full-precision counterpart.
+            </li>
+            <li>
+              <strong>Method:</strong>
+              We introduce <em><strong>TrajeQ</strong></em>, which preserves velocity-field geometry through two complementary modules:
+              <ul>
+                <li><strong>Curvature-Adaptive Quantization (CAQ):</strong> Tracks angular shifts across timesteps and dynamically boosts precision at sharp turns.</li>
+                <li><strong>Directional Bottleneck Preservation (DBP):</strong> Evaluates sensitivity across layers and retains full precision only for the most critical bottleneck layers.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>Results:</strong>
+              <em><strong>TrajeQ</strong></em> achieves state-of-the-art performance on VBench and remains stable under extreme W4A4 and W3A6 quantization, where existing PTQ methods struggle to maintain quality.
+            </li>
+          </ol>
+        </div>
+        <div class="content lang-panel abstract-body" data-lang-panel="ko" lang="ko" hidden>
+          <ol class="abstract-list">
+            <li>
+              <strong>배경:</strong>
+              Flow matching(FM)은 뛰어난 비디오 생성 품질을 보여주지만 막대한 연산량을 요구하며, 이를 해결할 FM 특화 양자화 기법은 아직 제안되지 않았습니다.
+            </li>
+            <li>
+              <strong>문제:</strong>
+              기존의 post-training quantization(PTQ) 기법은 크기(magnitude) 중심의 복원 오차를 최소화하므로 결정론적 FM의 특성과 맞지 않습니다. 저비트 양자화로 왜곡된 velocity field의 방향 오차는 적분 스텝마다 누적되어, 결국 생성 샘플이 full-precision 궤적에서 벗어나게 됩니다.
+            </li>
+            <li>
+              <strong>방법:</strong>
+              본 연구는 두 가지 상호보완적 모듈을 통해 velocity field의 기하학적 구조를 보존하는 <em><strong>TrajeQ</strong></em>를 제안합니다.
+              <ul>
+                <li><strong>Curvature-Adaptive Quantization (CAQ):</strong> 타임스텝 간 각도 변화량을 측정하고, 방향 전환이 크게 나타나는 시점에 적응적으로 높은 정밀도를 부여합니다.</li>
+                <li><strong>Directional Bottleneck Preservation (DBP):</strong> 레이어별 민감도를 평가하여 왜곡에 가장 취약한 소수의 병목 레이어만 선별적으로 full precision으로 유지합니다.</li>
+              </ul>
+            </li>
+            <li>
+              <strong>결과:</strong>
+              <em><strong>TrajeQ</strong></em>는 VBench 벤치마크에서 SOTA 성능을 기록했으며, 기존 PTQ 기법들이 품질 저하를 겪는 W4A4 및 W3A6 극저비트 설정에서도 안정적인 생성 품질을 입증했습니다.
+            </li>
+          </ol>
         </div>
       </div>
     </div>
